@@ -1,5 +1,10 @@
 import streamlit as st
-import ollama
+try:
+    import ollama
+except ImportError:
+    print("Package not found. Installing...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "ollama"])
+    import ollama
 
 MODEL_NAME = "llama3-gradient:8b"
 
