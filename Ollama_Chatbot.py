@@ -4,6 +4,7 @@ try:
     import ollama
 except ImportError:
     print("Package not found. Installing...")
+    import sys
     import subprocess
     subprocess.check_call([sys.executable, "-m", "pip", "install", "ollama"])
     import ollama
